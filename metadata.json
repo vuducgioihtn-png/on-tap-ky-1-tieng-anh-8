@@ -1,0 +1,6 @@
+{
+  "name": "Eng8 Master",
+  "description": "Ứng dụng luyện thi Tiếng Anh lớp 8 cuối kì 1 Global Success với bộ đề sát chương trình, sơ đồ ngữ pháp trực quan và bài tập trắc nghiệm ghi nhớ từ vựng tương tác.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

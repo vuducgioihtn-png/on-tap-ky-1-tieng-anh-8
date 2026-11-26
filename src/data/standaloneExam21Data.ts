@@ -1,0 +1,538 @@
+import { ExamPaper } from '../types';
+import { ExamSectionRange } from './standaloneExam1Data';
+
+export const STANDALONE_EXAM_21_PDF_HREF =
+  '/assets/aistudio/B__5____thi_cu_i_k__1_Ti_ng_Anh_8_Global_Success_c____p__n_____5__-_Tr_c_nghi_m___2048.vn_471af961.pdf';
+
+const MAI_TEACHER_CLUB_AUDIO = `Mai: Excuse me, Mr Nam. Do you have a minute? I would like to ask for permission to form a new club at our school.
+Teacher: Another club, Mai? We already have plenty of clubs at school, like the Arts Club and the Sports Club. I think starting a new one might be unnecessary.
+Mai: Please hear me out, sir. I want to start a Traditional Crafts Club. My goal is to make it the link between students and Vietnamese traditional crafts, because many teenagers today don't know much about them.
+Teacher: That actually sounds meaningful. What will the members of the club do?
+Mai: Well, we will invite local artisans to show us how to make handicrafts. Then the members will learn to make their own baskets and lanterns, and we can display them at the school festival!
+Teacher: Alright, I'm convinced. However, according to school rules, you need no less than twenty students ready to join before I can officially approve it.
+Mai: Thank you so much, sir! I will gather the list of students right away.`;
+
+const MONGOLIA_NOMADIC_PASSAGE = `If you want to experience a nomadic life, come and visit Mongolia where there are many nomadic tribes that still maintain their traditional lifestyle. A nomad family lives in a circular tent called ger. It's a convenient and cosy home equipped with necessary furniture and even modern electrical appliances like a TV or a fridge. In winter, Mongolian nomads usually take [it] down and move to a warmer place for shelter.
+
+Because they raise free-range herds of cattle in large quantities, they are in the habit of moving at least four times a year to find grasslands for their animals to eat. For daily meals, the main food there is dairy products, so it is their practice to serve a fermented milk drink for breakfast. Having a nomadic life requires people there to have good health to suffer from frigid air or scorching heat in dramatic weather changes. They are good at riding horses and using eagles to hunt for food. There are still many other unique nomadic customs and traditions for you to discover, so don't hesitate to travel to this marvellous land.`;
+
+const ASIAN_NEW_YEAR_CLOZE_PASSAGE = `There are several exciting customs and traditions to (1) ___________ New Years in Asian countries. In Viet Nam, Tet, the biggest holiday, is a great time to show the good Vietnamese values via traditional activities such as decorating houses with kumquat trees and peach blossoms or putting up tall bamboo poles to chase (2) ___________ bad luck.
+
+In Japan, the annual 108-time bell-ringing ceremony in temples, based on Buddhist beliefs, is (3) ___________ indispensable custom on New Year's Eve. Besides that, eating kagami mochi (consisting of two round rice cakes with a daidai fruit on top) is a unique ritual to welcome a year (4) ___________ of luck and happiness. In Thailand, there is a traditional Thai New Year called Songkran, lasting for five days in mid to late April. The nationwide water fight is the main festivity that marks the (5) ___________ of a new year.`;
+
+const STRESS_EMAIL_SAMPLE = `Đề bài gốc (Câu 21): Write an email (80–100 words) to your friend about your stress and how you have managed it.
+
+Bài viết mẫu tham khảo (~95 từ):
+Dear Hoa,
+How are you doing? Lately, I have felt quite stressed because of the upcoming semester exams and a lot of homework. Sometimes I stayed up too late and felt really tired the next morning. Luckily, I found some good ways to manage my stress. First, I made a clear study timetable so I don't leave everything to the last minute. Second, I spend thirty minutes every afternoon jogging in the park and listening to relaxing music. Finally, I talk openly with my parents whenever I feel pressured. Now I feel much calmer and more confident!
+Best wishes,
+Lan`;
+
+export const STANDALONE_EXAM_21_SECTIONS: ExamSectionRange[] = [
+  { id: 'e21_s1', label: 'Phần I', title: 'Nghe hiểu · Mai & Thầy giáo về CLB Thủ công (Câu 1–5)', startIdx: 0, endIdx: 4 },
+  { id: 'e21_s2', label: 'Phần II', title: 'Đọc hiểu · Đời sống du mục Mông Cổ (Câu 6–10)', startIdx: 5, endIdx: 9 },
+  { id: 'e21_s3', label: 'Phần III', title: 'Đọc điền 1 từ · Năm mới các nước Châu Á (Câu 11–15)', startIdx: 10, endIdx: 14 },
+  { id: 'e21_s4', label: 'Phần IV', title: 'Viết lại câu không quá 3 từ (Câu 16–20)', startIdx: 15, endIdx: 19 },
+  { id: 'e21_s5', label: 'Phần V', title: 'Viết email mẫu · Cách vượt qua căng thẳng (Câu 21)', startIdx: 20, endIdx: 20 },
+  { id: 'e21_s6', label: 'Phần VI', title: 'Chia dạng đúng của từ trong ngoặc (Câu 22–31)', startIdx: 21, endIdx: 30 },
+  { id: 'e21_s7', label: 'Phần VII', title: 'Trắc nghiệm Từ vựng (Câu 32–36)', startIdx: 31, endIdx: 35 },
+];
+
+export const STANDALONE_EXAM_21: ExamPaper = {
+  id: 'standalone_exam_bo5_de5',
+  code: 'Bộ 5 đề GS · Đề 5',
+  title: 'Bộ 5 đề thi Cuối kì 1 Tiếng Anh 8 Global Success — Đề 5',
+  sourceLabel: 'Nguồn: 2048.vn · Bản thi tương tác tạo mới độc lập (36 câu · 5 trang PDF · Có audio Nghe hiểu)',
+  year: 'Global Success',
+  durationMinutes: 60,
+  difficulty: 'Chuẩn đề thi',
+  description:
+    'Trọn vẹn 36 câu hỏi thuộc Bộ 5 đề thi Cuối kì 1 Tiếng Anh 8 Global Success (Đề 5): Nghe hiểu hội thoại Mai & thầy giáo có audio, Đọc hiểu Đời sống du mục Mông Cổ, Đọc điền từ Năm mới Châu Á, Viết câu ≤ 3 từ, Email mẫu về quản lý stress, 10 câu Chia từ và Trắc nghiệm Từ vựng.',
+  questions: [
+    // =========================================================================
+    // PART I. LISTENING — MAI & TEACHER (Q1–5)
+    // =========================================================================
+    {
+      id: 'se21_q1',
+      unit: 3,
+      category: 'Nghe hiểu',
+      type: 'LISTEN_CHOICE',
+      instruction: 'Listen to the conversation between a student and her teacher. Circle the best answer A, B, or C. You will listen TWICE.',
+      audioScript: MAI_TEACHER_CLUB_AUDIO,
+      questionText: 'Câu 1. Why is Mai meeting her teacher?',
+      options: ['She wants to form a club.', 'She wants to join a club.', 'She wants to learn about a club.'],
+      correctAnswer: 'She wants to form a club.',
+      explanation: 'Mai nói: "I would like to ask for permission to form a new club at our school." -> Đáp án A.',
+    },
+    {
+      id: 'se21_q2',
+      unit: 3,
+      category: 'Nghe hiểu',
+      type: 'LISTEN_CHOICE',
+      instruction: 'Listen to the conversation and circle the best answer A, B, or C.',
+      audioScript: MAI_TEACHER_CLUB_AUDIO,
+      questionText: "Câu 2. What is the teacher's first reaction to Mai's request?",
+      options: ["He thinks it's important.", "He thinks it's unnecessary.", 'He grants it right away.'],
+      correctAnswer: "He thinks it's unnecessary.",
+      explanation: 'Phản ứng ban đầu của thầy giáo: "We already have plenty of clubs... I think starting a new one might be unnecessary." -> Đáp án B.',
+    },
+    {
+      id: 'se21_q3',
+      unit: 5,
+      category: 'Nghe hiểu',
+      type: 'LISTEN_CHOICE',
+      instruction: 'Listen to the conversation and circle the best answer A, B, or C.',
+      audioScript: MAI_TEACHER_CLUB_AUDIO,
+      questionText: "Câu 3. What is Mai's goal for the club?",
+      options: [
+        'To make it an important part of Vietnamese culture.',
+        'To make a profit in selling traditional crafts.',
+        'To make it the link between students and Vietnamese traditional crafts.',
+      ],
+      correctAnswer: 'To make it the link between students and Vietnamese traditional crafts.',
+      explanation: 'Mai giải thích: "My goal is to make it the link between students and Vietnamese traditional crafts..." -> Đáp án C.',
+    },
+    {
+      id: 'se21_q4',
+      unit: 5,
+      category: 'Nghe hiểu',
+      type: 'LISTEN_CHOICE',
+      instruction: 'Listen to the conversation and circle the best answer A, B, or C.',
+      audioScript: MAI_TEACHER_CLUB_AUDIO,
+      questionText: 'Câu 4. What will the members of the club do?',
+      options: [
+        'They will visit local artisans.',
+        'They will train to become artisans themselves.',
+        'They will learn to make their own baskets and lanterns.',
+      ],
+      correctAnswer: 'They will learn to make their own baskets and lanterns.',
+      explanation: 'Mai nói: "...the members will learn to make their own baskets and lanterns..." -> Đáp án C.',
+    },
+    {
+      id: 'se21_q5',
+      unit: 3,
+      category: 'Nghe hiểu',
+      type: 'LISTEN_CHOICE',
+      instruction: 'Listen to the conversation and circle the best answer A, B, or C.',
+      audioScript: MAI_TEACHER_CLUB_AUDIO,
+      questionText: 'Câu 5. What does Mai need to start the club?',
+      options: [
+        'Approvals from 20 teachers',
+        '20 likes on the club website',
+        'No less than 20 students ready to join',
+      ],
+      correctAnswer: 'No less than 20 students ready to join',
+      explanation: 'Thầy giáo yêu cầu: "you need no less than twenty students ready to join before I can officially approve it." -> Đáp án C.',
+    },
+
+    // =========================================================================
+    // PART II. READING COMPREHENSION — MONGOLIAN NOMADIC LIFE (Q6–10)
+    // =========================================================================
+    {
+      id: 'se21_q6',
+      unit: 2,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the passage. Circle the best answer A, B or C to each of the questions.',
+      passageTitle: 'Nomadic Life in Mongolia',
+      passageText: MONGOLIA_NOMADIC_PASSAGE,
+      questionText: 'Câu 6. What is the passage mainly about?',
+      options: [
+        'Raising cattle in nomadic tribes.',
+        'The traditional way of eating food in Mongolia.',
+        'The nomadic life in Mongolia.',
+      ],
+      correctAnswer: 'The nomadic life in Mongolia.',
+      explanation: 'Toàn bài giới thiệu về nhà lều ger, thói quen di cư, ẩm thực và tập quán của đời sống du mục ở Mông Cổ -> Đáp án C.',
+    },
+    {
+      id: 'se21_q7',
+      unit: 2,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the passage and circle the best answer A, B or C.',
+      passageTitle: 'Nomadic Life in Mongolia',
+      passageText: MONGOLIA_NOMADIC_PASSAGE,
+      questionText: 'Câu 7. What does the word "it" ("usually take [it] down and move to a warmer place") mean?',
+      options: ['A ger.', 'A fridge.', 'A TV.'],
+      correctAnswer: 'A ger.',
+      explanation: '"take it down" = dỡ lều xuống để di chuyển đến nơi ấm hơn -> "it" thay thế cho "a ger" (lều du mục).',
+    },
+    {
+      id: 'se21_q8',
+      unit: 2,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the passage and circle the best answer A, B or C.',
+      passageTitle: 'Nomadic Life in Mongolia',
+      passageText: MONGOLIA_NOMADIC_PASSAGE,
+      questionText: 'Câu 8. How often do nomadic people move to live in another place?',
+      options: ['A minimum of four times a year.', 'Less than four times a year.', 'Once or twice a year.'],
+      correctAnswer: 'A minimum of four times a year.',
+      explanation: 'Bài đọc ghi: "...moving at least four times a year" ("at least" = a minimum of -> tối thiểu 4 lần mỗi năm).',
+    },
+    {
+      id: 'se21_q9',
+      unit: 2,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the passage and circle the best answer A, B or C.',
+      passageTitle: 'Nomadic Life in Mongolia',
+      passageText: MONGOLIA_NOMADIC_PASSAGE,
+      questionText: 'Câu 9. What do Mongolian nomads usually have for breakfast?',
+      options: ['A dish of grilled meat.', 'A fermented milk drink.', 'A cup of coffee.'],
+      correctAnswer: 'A fermented milk drink.',
+      explanation: 'Bài đọc ghi: "...it is their practice to serve a fermented milk drink for breakfast." -> Đáp án B.',
+    },
+    {
+      id: 'se21_q10',
+      unit: 2,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the passage and circle the best answer A, B or C.',
+      passageTitle: 'Nomadic Life in Mongolia',
+      passageText: MONGOLIA_NOMADIC_PASSAGE,
+      questionText: 'Câu 10. Which of the following is NOT true about nomadic people in Mongolia?',
+      options: [
+        'They usually move with their animals from place to place in winter.',
+        'They hunt eagles for food.',
+        'They can enjoy TV shows in a ger.',
+      ],
+      correctAnswer: 'They hunt eagles for food.',
+      explanation: 'Bài đọc nói họ dùng đại bàng để săn thức ăn ("using eagles to hunt for food"), KHÔNG phải săn bắt đại bàng làm thức ăn -> B sai sự thật.',
+    },
+
+    // =========================================================================
+    // PART III. OPEN CLOZE — ASIAN NEW YEARS (Q11–15)
+    // =========================================================================
+    {
+      id: 'se21_q11',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'FILL_BLANK',
+      instruction: 'Complete the reading passage. Write ONE suitable word in each blank.',
+      passageTitle: 'New Year Traditions in Asia',
+      passageText: ASIAN_NEW_YEAR_CLOZE_PASSAGE,
+      questionText: 'Câu 11. There are several exciting customs and traditions to (1) ___________ New Years in Asian countries.',
+      correctAnswer: 'celebrate',
+      acceptableAnswers: ['welcome'],
+      hint: 'Động từ mang nghĩa "ăn mừng / đón mừng" Năm mới.',
+      explanation: 'Cụm từ cố định "celebrate New Years" (đón/ăn mừng Năm mới).',
+    },
+    {
+      id: 'se21_q12',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'FILL_BLANK',
+      instruction: 'Write ONE suitable word in each blank.',
+      passageTitle: 'New Year Traditions in Asia',
+      passageText: ASIAN_NEW_YEAR_CLOZE_PASSAGE,
+      questionText: 'Câu 12. ... or putting up tall bamboo poles to chase (2) ___________ bad luck.',
+      correctAnswer: 'away',
+      hint: 'Cụm động từ Unit 5: chase ____ bad luck (xua đuổi vận xui).',
+      explanation: 'Cụm động từ cố định "chase away bad luck" = xua đuổi điều xui xẻo.',
+    },
+    {
+      id: 'se21_q13',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'FILL_BLANK',
+      instruction: 'Write ONE suitable word in each blank.',
+      passageTitle: 'New Year Traditions in Asia',
+      passageText: ASIAN_NEW_YEAR_CLOZE_PASSAGE,
+      questionText: "Câu 13. ... is (3) ___________ indispensable custom on New Year's Eve.",
+      correctAnswer: 'an',
+      hint: 'Mạo từ đứng trước tính từ bắt đầu bằng nguyên âm "indispensable".',
+      explanation: 'Trước danh từ đếm được số ít có tính từ bắt đầu bằng nguyên âm /ɪ/ ("indispensable") ta dùng mạo từ "an".',
+    },
+    {
+      id: 'se21_q14',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'FILL_BLANK',
+      instruction: 'Write ONE suitable word in each blank.',
+      passageTitle: 'New Year Traditions in Asia',
+      passageText: ASIAN_NEW_YEAR_CLOZE_PASSAGE,
+      questionText: 'Câu 14. ... is a unique ritual to welcome a year (4) ___________ of luck and happiness.',
+      correctAnswer: 'full',
+      hint: 'Tính từ đi với giới từ "of" mang nghĩa "tràn đầy may mắn và hạnh phúc".',
+      explanation: 'Cụm từ cố định "full of luck and happiness" = tràn đầy may mắn và hạnh phúc.',
+    },
+    {
+      id: 'se21_q15',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'FILL_BLANK',
+      instruction: 'Write ONE suitable word in each blank.',
+      passageTitle: 'New Year Traditions in Asia',
+      passageText: ASIAN_NEW_YEAR_CLOZE_PASSAGE,
+      questionText: 'Câu 15. The nationwide water fight is the main festivity that marks the (5) ___________ of a new year.',
+      correctAnswer: 'beginning',
+      acceptableAnswers: ['start', 'coming', 'arrival'],
+      hint: 'Danh từ mang nghĩa "sự khởi đầu" của một năm mới.',
+      explanation: '"marks the beginning of a new year" = đánh dấu sự khởi đầu của một năm mới.',
+    },
+
+    // =========================================================================
+    // PART IV. REWRITE NO MORE THAN THREE WORDS (Q16–20)
+    // =========================================================================
+    {
+      id: 'se21_q16',
+      unit: 1,
+      category: 'Viết & Sắp xếp câu',
+      type: 'FILL_BLANK',
+      instruction: 'Complete the second sentence using the word in brackets (do not change it). Write NO MORE THAN THREE WORDS.',
+      questionText: 'Câu 16. Playing badminton is the most popular leisure activity in this school.\nStudents in this school like ____________________ than any other leisure activity. (BADMINTON)',
+      correctAnswer: 'playing badminton more',
+      acceptableAnswers: ['badminton more', 'playing badminton better', 'badminton better'],
+      hint: 'Dùng "playing badminton more" (3 từ).',
+      explanation: 'like + V-ing + more than = thích ... hơn bất kỳ hoạt động nào khác -> "playing badminton more".',
+    },
+    {
+      id: 'se21_q17',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'FILL_BLANK',
+      instruction: 'Use the word in brackets (do not change it). Write NO MORE THAN THREE WORDS.',
+      questionText: 'Câu 17. Lan thinks that talking out problems with someone she trusts helps her reduce stress.\nIf Lan feels stressed, she ____________________ her stress with someone she trusts to reduce stress. (ABOUT)',
+      correctAnswer: 'will talk about',
+      acceptableAnswers: ['talks about', 'can talk about'],
+      hint: 'Câu điều kiện loại 1 với "talk about" (3 từ).',
+      explanation: 'Câu điều kiện loại 1: If + Hiện tại đơn, S + will + V -> "will talk about" (chia sẻ về căng thẳng của mình).',
+    },
+    {
+      id: 'se21_q18',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'FILL_BLANK',
+      instruction: 'Use the word in brackets (do not change it). Write NO MORE THAN THREE WORDS.',
+      questionText: 'Câu 18. They had to cancel their visit to an ethnic group because of the heavy rain.\nThey had to cancel their visit to an ethnic group because ____________________. (HEAVILY)',
+      correctAnswer: 'it rained heavily',
+      acceptableAnswers: ['it was raining heavily'],
+      hint: 'Chuyển cụm danh từ "the heavy rain" thành mệnh đề Quá khứ đơn (3 từ).',
+      explanation: 'because of + N = because + S + V (QKĐ vì vế trước là "had to") -> "it rained heavily".',
+    },
+    {
+      id: 'se21_q19',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'FILL_BLANK',
+      instruction: 'Use the word in brackets (do not change it). Write NO MORE THAN THREE WORDS.',
+      questionText: 'Câu 19. Shopping at the supermarket may take a lot of time, but it can help shoppers relax.\nIt may take a lot of time to shop at the supermarket; ____________________ make shoppers feel relaxed. (HOWEVER)',
+      correctAnswer: 'however, it can',
+      acceptableAnswers: ['however it can'],
+      hint: 'Điền trạng từ nối "however," kèm chủ ngữ và động từ khuyết thiếu (3 từ).',
+      explanation: 'Sau dấu chấm phẩy dùng "; however, it can" (tuy nhiên nó có thể giúp người mua sắm cảm thấy thư giãn).',
+    },
+    {
+      id: 'se21_q20',
+      unit: 4,
+      category: 'Viết & Sắp xếp câu',
+      type: 'FILL_BLANK',
+      instruction: 'Use the word in brackets (do not change it). Write NO MORE THAN THREE WORDS.',
+      questionText: 'Câu 20. Viet Nam has many different ethnic groups.\n____________________ a variety of ethnic groups in Viet Nam. (THERE)',
+      correctAnswer: 'There is',
+      acceptableAnswers: ['There are', 'there is', 'there are'],
+      hint: 'Cấu trúc chỉ sự tồn tại với "There" + động từ "be" (2 từ).',
+      explanation: '"There is a variety of..." (hoặc "There are a variety of...") tương đương "Viet Nam has many different...".',
+    },
+
+    // =========================================================================
+    // PART V. WRITING EMAIL — MANAGING STRESS (Q21)
+    // =========================================================================
+    {
+      id: 'se21_q21',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Đọc đề bài viết email Câu 21 và bài mẫu tham khảo, sau đó chọn phương án thể hiện bố cục chuẩn nhất.',
+      passageTitle: 'Đề viết Email & Bài mẫu (Câu 21)',
+      passageText: STRESS_EMAIL_SAMPLE,
+      questionText: 'Câu 21. Khi viết email (80–100 từ) kể cho bạn về áp lực/căng thẳng và cách bản thân vượt qua, trình tự triển khai nào đầy đủ và mạch lạc nhất?',
+      options: [
+        'Lời chào & hỏi thăm -> Nêu nguyên nhân gây căng thẳng (bài tập, kỳ thi) -> Trình bày 2–3 cách giải tỏa hiệu quả (lập thời gian biểu, tập thể dục, tâm sự với gia đình) -> Nêu kết quả tích cực & kết thư.',
+        'Chỉ kể về chuyến du lịch mùa hè năm ngoái ở vùng biển.',
+        'Chỉ than phiền về bài tập khó mà không nêu giải pháp quản lý căng thẳng nào.',
+        'Viết danh sách từ vựng tiếng Anh mà không có lời chào hay kết thư.',
+      ],
+      correctAnswer:
+        'Lời chào & hỏi thăm -> Nêu nguyên nhân gây căng thẳng (bài tập, kỳ thi) -> Trình bày 2–3 cách giải tỏa hiệu quả (lập thời gian biểu, tập thể dục, tâm sự với gia đình) -> Nêu kết quả tích cực & kết thư.',
+      explanation:
+        'Email đạt điểm tối đa cần đáp ứng đủ 2 vế của đề bài ("your stress" và "how you have managed it") theo bố cục thư thân mật chuẩn (Dear ..., thân bài rõ ý, Best wishes, ...).',
+    },
+
+    // =========================================================================
+    // PART VI. WORD / VERB FORMS (Q22–31)
+    // =========================================================================
+    {
+      id: 'se21_q22',
+      unit: 1,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 22. Anna dislikes ___________ (do) puzzles because she has a limited vocabulary range.',
+      correctAnswer: 'doing',
+      hint: 'dislike + V-ing.',
+      explanation: 'Sau động từ "dislike" dùng danh động từ V-ing -> "doing".',
+    },
+    {
+      id: 'se21_q23',
+      unit: 1,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 23. Some students are into ___________ (surf) the net to search information for their homework.',
+      correctAnswer: 'surfing',
+      hint: 'be into + V-ing (say mê làm gì).',
+      explanation: 'Sau giới từ "into" (be into = thích thú) dùng V-ing -> "surfing".',
+    },
+    {
+      id: 'se21_q24',
+      unit: 2,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 24. Minh is making progress in his English. He speaks ___________ (fluently) than he did last semester.',
+      correctAnswer: 'more fluently',
+      hint: 'Có "than" -> So sánh hơn của trạng từ dài "fluently".',
+      explanation: 'So sánh hơn của trạng từ dài "fluently" là "more fluently".',
+    },
+    {
+      id: 'se21_q25',
+      unit: 4,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 25. Mai decided ___________ (travel) to the Northern Highlands this summer to learn more about ethnic groups.',
+      correctAnswer: 'to travel',
+      hint: 'decide + to V.',
+      explanation: 'Cấu trúc "decide + to V" (quyết định làm gì) -> "to travel".',
+    },
+    {
+      id: 'se21_q26',
+      unit: 3,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 26. - Why ___________ Tom ___________ (feel) unwell at the moment? - Because he has used his smartphone for a long time.',
+      correctAnswer: 'is ... feeling',
+      acceptableAnswers: ['is - feeling', 'is / feeling', 'is, feeling', 'is feeling', 'does ... feel', 'does - feel', 'does / feel'],
+      hint: 'Có "at the moment" -> Hiện tại tiếp diễn dạng câu hỏi: is ... feeling (nhập "is ... feeling" hoặc "is - feeling").',
+      explanation: 'Với "at the moment" diễn tả cảm giác tạm thời ngay lúc nói, ta dùng Hiện tại tiếp diễn: "Why is Tom feeling unwell...?" (cũng có thể dùng "does ... feel").',
+    },
+    {
+      id: 'se21_q27',
+      unit: 1,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 27. Some students reduce their stress by ___________ (do) origami.',
+      correctAnswer: 'doing',
+      hint: 'Sau giới từ "by" dùng V-ing.',
+      explanation: 'Sau giới từ "by" (bằng cách làm gì) động từ thêm -ing -> "doing".',
+    },
+    {
+      id: 'se21_q28',
+      unit: 4,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 28. During their visit to Ha Noi last summer, they ___________ (take) some photos of Duong Lam.',
+      correctAnswer: 'took',
+      hint: 'Có "last summer" -> Quá khứ đơn của động từ bất quy tắc "take".',
+      explanation: 'Dấu hiệu "last summer" -> Quá khứ đơn của "take" là "took".',
+    },
+    {
+      id: 'se21_q29',
+      unit: 2,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 29. While the truck driver ___________ (unload) the fruit, the farmers are drying rice.',
+      correctAnswer: 'is unloading',
+      hint: 'Hai hành động diễn ra song song ở hiện tại ("are drying") -> Hiện tại tiếp diễn.',
+      explanation: 'Vế sau chia Hiện tại tiếp diễn ("are drying") nên vế "While" song song cũng chia Hiện tại tiếp diễn: "is unloading".',
+    },
+    {
+      id: 'se21_q30',
+      unit: 3,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 30. When you ___________ (feel) stressed, you should stop surfing the net and go to bed early.',
+      correctAnswer: 'feel',
+      hint: 'Lời khuyên mang tính sự thật chung ở Hiện tại đơn với chủ ngữ "you".',
+      explanation: 'Mệnh đề thời gian chỉ tình huống chung ở Hiện tại đơn với chủ ngữ "you" -> "feel".',
+    },
+    {
+      id: 'se21_q31',
+      unit: 2,
+      category: 'Ngữ pháp',
+      type: 'FILL_BLANK',
+      instruction: 'Fill each blank with the correct form of the word in brackets.',
+      questionText: 'Câu 31. The student did the chemistry test ___________ (bad) than the physics test.',
+      correctAnswer: 'worse',
+      hint: 'So sánh hơn bất quy tắc của trạng từ "badly" (từ gốc "bad").',
+      explanation: 'Bổ nghĩa cho động từ "did" và có "than" -> So sánh hơn bất quy tắc của "badly" là "worse".',
+    },
+
+    // =========================================================================
+    // PART VII. VOCABULARY MCQ (Q32–36)
+    // =========================================================================
+    {
+      id: 'se21_q32',
+      unit: 1,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Choose the best option to complete each sentence.',
+      questionText: "Câu 32. Tom's father is ______ playing badminton to keep fit.",
+      options: ['into', 'in', 'on', 'about'],
+      correctAnswer: 'into',
+      explanation: 'Cụm từ cố định "be into + V-ing" = yêu thích/say mê làm gì.',
+    },
+    {
+      id: 'se21_q33',
+      unit: 1,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Choose the best option to complete each sentence.',
+      questionText: 'Câu 33. Alice has just started to cook and she is trying some easy ______.',
+      options: ['snacks', 'ingredients', 'formulas', 'recipes'],
+      correctAnswer: 'recipes',
+      explanation: '"recipes" (công thức nấu ăn): Alice mới bắt đầu nấu ăn và đang thử vài công thức dễ.',
+    },
+    {
+      id: 'se21_q34',
+      unit: 3,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Choose the best option to complete each sentence.',
+      questionText: 'Câu 34. Look at those students! They always ______ messages to each other with their smartphones during break time.',
+      options: ['chat', 'talk', 'send', 'type'],
+      correctAnswer: 'send',
+      explanation: 'Cụm từ cố định "send messages to each other" = nhắn tin cho nhau.',
+    },
+    {
+      id: 'se21_q35',
+      unit: 2,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Choose the best option to complete each sentence.',
+      questionText: "Câu 35. Hi, Tom! You look so happy! - Hi, Mai. I've just been to Ha Noi. I had a very ______ holiday!",
+      options: ['enjoyable', 'terrible', 'fashionable', 'hospitable'],
+      correctAnswer: 'enjoyable',
+      explanation: 'Bạn trông rất vui ("look so happy") -> kỳ nghỉ rất thú vị/đáng tận hưởng: "enjoyable".',
+    },
+    {
+      id: 'se21_q36',
+      unit: 2,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Choose the best option to complete each sentence.',
+      questionText: 'Câu 36. Children in the countryside often spend their free time ______ the cattle.',
+      options: ['herding', 'harvesting', 'holding', 'maintaining'],
+      correctAnswer: 'herding',
+      explanation: 'Cụm từ cố định Unit 2: "herd the cattle" = chăn gia súc -> spend time + herding.',
+    },
+  ],
+};

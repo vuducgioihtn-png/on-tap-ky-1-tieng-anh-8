@@ -1,0 +1,593 @@
+import { ExamPaper } from '../types';
+import { ExamSectionRange } from './standaloneExam1Data';
+
+export const STANDALONE_EXAM_16_PDF_HREF =
+  '/assets/aistudio/B__3____thi_cu_i_k__1_Ti_ng_Anh_8_n_m_2023-2024_c____p__n_-____2_-_Tr_c_nghi_m___2048.vn_e0232c6a.pdf';
+
+const TET_FOODS_READING_PASSAGE = `Tet is the biggest festival in Vietnam. To celebrate Tet, Vietnamese people make many tasty traditional foods. The most important food includes Chung cakes, sausages, boiled chicken, spring rolls, and sticky rice. Chung cake is made of sticky rice, pork, green beans, and other spices, wrapped in green leaves, therefore this cake needs a lot of preparation. This cake can be kept for a long time, even though the weather is often humid during Tet.
+
+Other significant foods that cannot be missed to worship the ancestors are sausages, spring rolls, and sticky rice. Because sausages are difficult to make, people often buy them from famous suppliers. However, sticky rice and spring rolls are easier to prepare and must be served immediately after they are cooked, so they are often made at home.`;
+
+const US_HOLIDAYS_CLOZE_PASSAGE = `Two of the most important holidays in the United States are Independence Day and Thanksgiving Day. The fourth (30) ___ July marks the American declaration of independence from Britain. Most towns, big (31) ___ small, celebrate the fourth of July with parades and fireworks. Families (32) ____ with barbecues or picnics.
+
+Thanksgiving Day is celebrated in fall, on the fourth Thursday in November. It is a day (33) ____ people give thanks to the harvest. Most families had a large dinner with roast turkey. Both Independence Day and Thanksgiving Day are (34) ___ holidays.`;
+
+export const STANDALONE_EXAM_16_SECTIONS: ExamSectionRange[] = [
+  { id: 'e16_s1', label: 'Phần I', title: 'Trắc nghiệm Từ vựng & Ngữ pháp (Câu 1–10)', startIdx: 0, endIdx: 9 },
+  { id: 'e16_s2', label: 'Phần II', title: 'Tìm lỗi sai cần sửa (Câu 11–12)', startIdx: 10, endIdx: 11 },
+  { id: 'e16_s3', label: 'Phần III', title: 'Chọn câu đồng nghĩa gần nhất (Câu 13–16)', startIdx: 12, endIdx: 15 },
+  { id: 'e16_s4', label: 'Phần IV', title: 'Tìm từ ĐỒNG NGHĨA — CLOSEST (Câu 17–18)', startIdx: 16, endIdx: 17 },
+  { id: 'e16_s5', label: 'Phần V', title: 'Ngữ âm · Trọng âm khác (Câu 19–20)', startIdx: 18, endIdx: 19 },
+  { id: 'e16_s6', label: 'Phần VI', title: 'Dựng câu từ từ gợi ý (Câu 21–24)', startIdx: 20, endIdx: 23 },
+  { id: 'e16_s7', label: 'Phần VII', title: 'Đọc hiểu · Món ăn truyền thống ngày Tết (Câu 25–29)', startIdx: 24, endIdx: 28 },
+  { id: 'e16_s8', label: 'Phần VIII', title: 'Đọc điền từ · Ngày lễ tại Mỹ (Câu 30–34)', startIdx: 29, endIdx: 33 },
+  { id: 'e16_s9', label: 'Phần IX', title: 'Ngữ âm · Phát âm khác (Câu 35–36)', startIdx: 34, endIdx: 35 },
+  { id: 'e16_s10', label: 'Phần X', title: 'Tìm từ TRÁI NGHĨA — OPPOSITE (Câu 37–38)', startIdx: 36, endIdx: 37 },
+  { id: 'e16_s11', label: 'Phần XI', title: 'Giao tiếp hàng ngày (Câu 39–40)', startIdx: 38, endIdx: 39 },
+];
+
+export const STANDALONE_EXAM_16: ExamPaper = {
+  id: 'standalone_exam_2023_2024_de2',
+  code: 'Đề 2023–2024 · Đề 2',
+  title: 'Bộ 3 đề thi Cuối kì 1 Tiếng Anh 8 năm 2023–2024 — Đề 2',
+  sourceLabel: 'Nguồn: 2048.vn · Bản thi tương tác tạo mới độc lập (40 câu · 8 trang PDF)',
+  year: '2023–2024',
+  durationMinutes: 60,
+  difficulty: 'Chuẩn đề thi',
+  description:
+    'Trọn vẹn 40 câu hỏi trắc nghiệm chuẩn đề thi Cuối kì 1 Tiếng Anh 8 năm 2023–2024 (Đề 2): Từ vựng – Ngữ pháp, Tìm lỗi sai, Câu đồng nghĩa, Đồng/Trái nghĩa, Trọng âm – Phát âm, Dựng câu, Đọc hiểu Ẩm thực Tết, Đọc điền từ Các ngày lễ Mỹ và Giao tiếp.',
+  questions: [
+    // =========================================================================
+    // PART I. VOCABULARY & GRAMMAR MCQ (Q1–10)
+    // =========================================================================
+    {
+      id: 'se16_q1',
+      unit: 4,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D on your answer sheet to indicate the correct answer to each of the following questions.',
+      questionText: 'Câu 1. She is well-known ___ her excellent performance.',
+      options: ['in', 'with', 'for', 'into'],
+      correctAnswer: 'for',
+      explanation: 'Cụm tính từ cố định "be well-known for sth" = nổi tiếng về điều gì (= be famous for).',
+    },
+    {
+      id: 'se16_q2',
+      unit: 4,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 2. ___ do the cattle provide the Tay? - Milk, meat, and clothing.',
+      options: ['Why', 'What', 'When', 'Where'],
+      correctAnswer: 'What',
+      explanation: 'Câu trả lời là danh sách sản phẩm (Milk, meat, and clothing) nên dùng từ để hỏi "What" (Gia súc cung cấp gì cho người Tày?).',
+    },
+    {
+      id: 'se16_q3',
+      unit: 4,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 3. Vietnam is a country with ___ ethnic groups.',
+      options: ['an', 'a little', 'many', 'much'],
+      correctAnswer: 'many',
+      explanation: '"ethnic groups" là danh từ đếm được số nhiều nên dùng "many" (a little / much dùng cho danh từ không đếm được; an dùng cho số ít).',
+    },
+    {
+      id: 'se16_q4',
+      unit: 5,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 4. We can learn how ____ banh chung at Tet.',
+      options: ['to make', 'made', 'making', 'make'],
+      correctAnswer: 'to make',
+      explanation: 'Cấu trúc "learn how to + V (nguyên mẫu)": học cách làm gì -> learn how to make banh chung.',
+    },
+    {
+      id: 'se16_q5',
+      unit: 2,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 5. You should buy the blue sweater. It suits you ___ than the red one.',
+      options: ['better', 'well', 'the best', 'good'],
+      correctAnswer: 'better',
+      explanation: 'Có "than" là dấu hiệu so sánh hơn. Dạng so sánh hơn của trạng từ "well" là "better".',
+    },
+    {
+      id: 'se16_q6',
+      unit: 5,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 6. Like many women, she loves ___ parties and ___ gifts.',
+      options: ['a - the', 'a - a', 'Ø - Ø', 'the - a'],
+      correctAnswer: 'Ø - Ø',
+      explanation: 'Danh từ đếm được số nhiều nói chung chung ("parties" và "gifts") không dùng mạo từ (Ø - Ø).',
+    },
+    {
+      id: 'se16_q7',
+      unit: 6,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 7. Let me know as soon as Louise ___ here tomorrow.',
+      options: ['is getting', 'will get', 'got', 'gets'],
+      correctAnswer: 'gets',
+      explanation: 'Trong mệnh đề trạng ngữ chỉ thời gian bắt đầu bằng "as soon as" nói về tương lai, ta chia động từ ở thì Hiện tại đơn -> "gets".',
+    },
+    {
+      id: 'se16_q8',
+      unit: 1,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: "Câu 8. I'm so ___ about your trip. It's going to be amazing.",
+      options: ['excited', 'excite', 'excitable', 'exciting'],
+      correctAnswer: 'excited',
+      explanation: 'Cụm tính từ diễn tả cảm xúc của con người: "be excited about sth" (hào hứng về điều gì).',
+    },
+    {
+      id: 'se16_q9',
+      unit: 5,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: "Câu 9. There's a ___ in our family that we have a party on New Year's Eve.",
+      options: ['legend', 'custom', 'belief', 'tradition'],
+      correctAnswer: 'tradition',
+      explanation: '"a tradition in our family" (một truyền thống trong gia đình tôi) - dùng cụm chuẩn Unit 5 Tiếng Anh 8.',
+    },
+    {
+      id: 'se16_q10',
+      unit: 6,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the correct answer.',
+      questionText: 'Câu 10. Storytelling is a great way to ___ the local tradition alive.',
+      options: ['earn', 'maintain', 'keep', 'stand'],
+      correctAnswer: 'keep',
+      explanation: 'Cụm từ cố định "keep sth alive" = giữ cho cái gì tồn tại/sống mãi (keep the local tradition alive).',
+    },
+
+    // =========================================================================
+    // PART II. ERROR CORRECTION (Q11–12)
+    // =========================================================================
+    {
+      id: 'se16_q11',
+      unit: 6,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction.',
+      questionText: 'Câu 11. Lan [often goes] to school [by] bus, [but] today she [goes] on foot.',
+      options: ['often goes', 'by', 'but', 'goes'],
+      correctAnswer: 'goes',
+      explanation:
+        'Vế sau có "today" diễn tả hành động tạm thời khác với thói quen hằng ngày, nên cần chia Hiện tại tiếp diễn: sửa "goes" thành "is going".',
+    },
+    {
+      id: 'se16_q12',
+      unit: 3,
+      category: 'Ngữ pháp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D on your answer sheet to indicate the underlined part that needs correction.',
+      questionText: 'Câu 12. I [looked] everywhere [for] my keys, [but] I could only find [your].',
+      options: ['for', 'your', 'but', 'looked'],
+      correctAnswer: 'your',
+      explanation:
+        'Cuối câu không có danh từ theo sau nên phải dùng đại từ sở hữu "yours" (= your keys) thay cho tính từ sở hữu "your".',
+    },
+
+    // =========================================================================
+    // PART III. CLOSEST SENTENCE IN MEANING (Q13–16)
+    // =========================================================================
+    {
+      id: 'se16_q13',
+      unit: 2,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.',
+      questionText: 'Câu 13. Tuan often went fishing when he lived in the country.',
+      options: [
+        'Tuan used to go fishing when he lived in the country.',
+        'Tuan used to going fishing when he lived in the country.',
+        'Tuan used go fishing when he lived in the country.',
+        'Tuan uses to go fishing when he lived in the country.',
+      ],
+      correctAnswer: 'Tuan used to go fishing when he lived in the country.',
+      explanation: 'Thói quen trong quá khứ dùng cấu trúc "used to + V (nguyên mẫu)" -> Tuan used to go fishing...',
+    },
+    {
+      id: 'se16_q14',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.',
+      questionText: "Câu 14. The girl worked hard. Her step mother wasn't happy.",
+      options: [
+        "The girl worked hard in spite of her step mother wasn't happy.",
+        "Although the girl worked hard, her step mother wasn't happy.",
+        "Despite the girl worked hard, her step mother wasn't happy.",
+        "The girl worked hard so her step mother wasn't happy.",
+      ],
+      correctAnswer: "Although the girl worked hard, her step mother wasn't happy.",
+      explanation:
+        'Nối hai mệnh đề tương phản dùng "Although + S + V". (Despite và in spite of chỉ đi với cụm danh từ/V-ing; "so" sai nghĩa).',
+    },
+    {
+      id: 'se16_q15',
+      unit: 1,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.',
+      questionText: 'Câu 15. Mono is fond of admiring the flowers in my garden.',
+      options: [
+        'Mono like admiring the flowers in my garden.',
+        'Mono likes to admiring the flowers in my garden.',
+        'Mono likes admiring the flowers on my garden.',
+        'Mono likes admiring the flowers in my garden.',
+      ],
+      correctAnswer: 'Mono likes admiring the flowers in my garden.',
+      explanation: 'be fond of + V-ing = like + V-ing. Chủ ngữ số ít "Mono" chia "likes", giới từ giữ nguyên "in my garden".',
+    },
+    {
+      id: 'se16_q16',
+      unit: 5,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.',
+      questionText: 'Câu 16. Vietnamese decorate their houses with plants and trees.',
+      options: [
+        'Vietnamese using plants and trees to decorate their houses.',
+        'Vietnamese use plants and trees to decorated their houses.',
+        'Vietnamese use plants and trees to decorate their houses.',
+        'Vietnamese use plants and trees to decorating their houses.',
+      ],
+      correctAnswer: 'Vietnamese use plants and trees to decorate their houses.',
+      explanation: 'Cấu trúc: decorate sth with sth = use sth to decorate sth -> Vietnamese use plants and trees to decorate their houses.',
+    },
+
+    // =========================================================================
+    // PART IV. CLOSEST IN MEANING (Q17–18)
+    // =========================================================================
+    {
+      id: 'se16_q17',
+      unit: 3,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s).',
+      questionText: 'Câu 17. He won the school-speaking English [contest], which made his parents very proud.',
+      options: ['competition', 'lesson', 'course', 'career'],
+      correctAnswer: 'competition',
+      explanation: '"contest" (cuộc thi) đồng nghĩa với "competition".',
+    },
+    {
+      id: 'se16_q18',
+      unit: 2,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word(s) CLOSEST in meaning to the underlined word(s).',
+      questionText: 'Câu 18. Heavy rain makes driving on the road very [difficult].',
+      options: ['easy', 'hard', 'interesting', 'simple'],
+      correctAnswer: 'hard',
+      explanation: '"difficult" (khó khăn) đồng nghĩa với "hard".',
+    },
+
+    // =========================================================================
+    // PART V. PRIMARY STRESS (Q19–20)
+    // =========================================================================
+    {
+      id: 'se16_q19',
+      unit: 4,
+      category: 'Phát âm & Trọng âm',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+      questionText: 'Câu 19. Chọn từ có trọng âm chính khác với các từ còn lại:',
+      options: ['custom', 'hunting', 'feature', 'overlook'],
+      correctAnswer: 'overlook',
+      explanation: '"custom" (1), "hunting" (1), "feature" (1); riêng "overlook" (/ˌəʊvəˈlʊk/) có trọng âm rơi vào âm tiết thứ 3.',
+    },
+    {
+      id: 'se16_q20',
+      unit: 5,
+      category: 'Phát âm & Trọng âm',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.',
+      questionText: 'Câu 20. Chọn từ có trọng âm chính khác với các từ còn lại:',
+      options: ['costume', 'mention', 'follow', 'accept'],
+      correctAnswer: 'accept',
+      explanation: '"costume" (1), "mention" (1), "follow" (1); riêng động từ "accept" (/əkˈsept/) nhấn trọng âm ở âm tiết thứ 2.',
+    },
+
+    // =========================================================================
+    // PART VI. SENTENCE BUILDING FROM CUES (Q21–24)
+    // =========================================================================
+    {
+      id: 'se16_q21',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that has the best suitable meaning from the given words.',
+      questionText: 'Câu 21. I / visit / my neighbors / yesterday / no one / be / home /.',
+      options: [
+        'I visited my neighbors yesterday, but no one is at home.',
+        'I visited my neighbors yesterday, so no one was at home.',
+        'I visited my neighbors yesterday, but no one was at home.',
+        'I visite my neighbors yesterday, but no one was at home.',
+      ],
+      correctAnswer: 'I visited my neighbors yesterday, but no one was at home.',
+      explanation:
+        'Có "yesterday" nên cả hai vế chia Quá khứ đơn (visited / was) và nối bằng liên từ tương phản "but".',
+    },
+    {
+      id: 'se16_q22',
+      unit: 3,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that has the best suitable meaning from the given words.',
+      questionText: 'Câu 22. Ann / want / lose / weight / she / go / the gym / regularly /.',
+      options: [
+        'Ann want to lose weight, so she goes to the gym regularly.',
+        'Ann wants losing weight, so she goes to the gym regularly.',
+        'Ann wants to lose weight, so she goes to the gym regularly.',
+        'Ann wants to lose weight, so she go to the gym regularly.',
+      ],
+      correctAnswer: 'Ann wants to lose weight, so she goes to the gym regularly.',
+      explanation: 'Chủ ngữ số ít "Ann / she" chia "wants / goes", cấu trúc "want to + V" và liên từ kết quả "so".',
+    },
+    {
+      id: 'se16_q23',
+      unit: 1,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that has the best suitable meaning from the given words.',
+      questionText: 'Câu 23. She / prefer / hang out / watch TV /.',
+      options: [
+        'She prefers hanging out to watch TV.',
+        'She prefers to hang out than to watch TV.',
+        'She prefers hang out than watch TV.',
+        'She prefers hanging out to watching TV.',
+      ],
+      correctAnswer: 'She prefers hanging out to watching TV.',
+      explanation: 'Cấu trúc "prefer V-ing to V-ing" (thích làm gì hơn làm gì) -> She prefers hanging out to watching TV.',
+    },
+    {
+      id: 'se16_q24',
+      unit: 1,
+      category: 'Viết & Sắp xếp câu',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the sentence that has the best suitable meaning from the given words.',
+      questionText: 'Câu 24. I / spend / two hours / do / my homework /.',
+      options: [
+        'I spent two hours to doing my homework.',
+        'I spend two hours to do my homework.',
+        'I spends two hours doing my homework',
+        'I spend two hours doing my homework.',
+      ],
+      correctAnswer: 'I spend two hours doing my homework.',
+      explanation: 'Cấu trúc "spend + thời gian + V-ing" (dành bao nhiêu thời gian làm gì) -> I spend two hours doing my homework.',
+    },
+
+    // =========================================================================
+    // PART VII. READING COMPREHENSION — TET TRADITIONAL FOODS (Q25–29)
+    // =========================================================================
+    {
+      id: 'se16_q25',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer.',
+      passageTitle: 'Traditional Tet Foods in Viet Nam',
+      passageText: TET_FOODS_READING_PASSAGE,
+      questionText: 'Câu 25. What is Chung cake made of ___?',
+      options: [
+        'sticky rice, beef, green beans, and other spices',
+        'green beans, and other spices',
+        'sticky rice, pork, green beans, and other spices',
+        'sticky rice, pork',
+      ],
+      correctAnswer: 'sticky rice, pork, green beans, and other spices',
+      explanation: 'Theo bài đọc: "Chung cake is made of sticky rice, pork, green beans, and other spices".',
+    },
+    {
+      id: 'se16_q26',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer.',
+      passageTitle: 'Traditional Tet Foods in Viet Nam',
+      passageText: TET_FOODS_READING_PASSAGE,
+      questionText: 'Câu 26. What is Chung cake wrapped in?',
+      options: ['green leaves', 'special paper', 'colorful paper', 'green paper'],
+      correctAnswer: 'green leaves',
+      explanation: 'Theo bài đọc: "...wrapped in green leaves" (được gói trong lá xanh).',
+    },
+    {
+      id: 'se16_q27',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer.',
+      passageTitle: 'Traditional Tet Foods in Viet Nam',
+      passageText: TET_FOODS_READING_PASSAGE,
+      questionText: 'Câu 27. How long can Chung cake be kept?',
+      options: ['for a year', 'for 3 days', 'for a week', 'for a long time'],
+      correctAnswer: 'for a long time',
+      explanation: 'Theo bài đọc: "This cake can be kept for a long time, even though the weather is often humid during Tet."',
+    },
+    {
+      id: 'se16_q28',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer.',
+      passageTitle: 'Traditional Tet Foods in Viet Nam',
+      passageText: TET_FOODS_READING_PASSAGE,
+      questionText: 'Câu 28. What kinds of food are easier to prepare?',
+      options: ['sticky rice', 'sticky rice and spring rolls', 'spring rolls', 'sausages'],
+      correctAnswer: 'sticky rice and spring rolls',
+      explanation: 'Theo bài đọc: "However, sticky rice and spring rolls are easier to prepare..."',
+    },
+    {
+      id: 'se16_q29',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the correct answer.',
+      passageTitle: 'Traditional Tet Foods in Viet Nam',
+      passageText: TET_FOODS_READING_PASSAGE,
+      questionText: 'Câu 29. Where are sticky rice and spring rolls often made?',
+      options: ['at the market', 'at home', 'at school', 'at the hall'],
+      correctAnswer: 'at home',
+      explanation: 'Theo câu cuối bài đọc: "...so they are often made at home."',
+    },
+
+    // =========================================================================
+    // PART VIII. READING CLOZE — US HOLIDAYS (Q30–34)
+    // =========================================================================
+    {
+      id: 'se16_q30',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the word that best fits each numbered blank.',
+      passageTitle: 'Independence Day and Thanksgiving Day',
+      passageText: US_HOLIDAYS_CLOZE_PASSAGE,
+      questionText: 'Câu 30. The fourth (30) ___ July marks the American declaration of independence from Britain.',
+      options: ['of', 'on', 'with', 'in'],
+      correctAnswer: 'of',
+      explanation: 'Cách viết ngày tháng trong tiếng Anh: "the + số thứ tự + of + tháng" -> the fourth of July.',
+    },
+    {
+      id: 'se16_q31',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the word that best fits each numbered blank.',
+      passageTitle: 'Independence Day and Thanksgiving Day',
+      passageText: US_HOLIDAYS_CLOZE_PASSAGE,
+      questionText: 'Câu 31. Most towns, big (31) ___ small, celebrate the fourth of July with parades and fireworks.',
+      options: ['because', 'and', 'or', 'as'],
+      correctAnswer: 'and',
+      explanation: 'Cụm từ cố định "big and small" (lớn và nhỏ / dù lớn hay nhỏ): Hầu hết các thị trấn, lớn và nhỏ, đều ăn mừng ngày 4/7.',
+    },
+    {
+      id: 'se16_q32',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the word that best fits each numbered blank.',
+      passageTitle: 'Independence Day and Thanksgiving Day',
+      passageText: US_HOLIDAYS_CLOZE_PASSAGE,
+      questionText: 'Câu 32. Families (32) ____ with barbecues or picnics.',
+      options: ['celebrated', 'to celebrate', 'celebrating', 'celebrate'],
+      correctAnswer: 'celebrate',
+      explanation: 'Diễn tả phong tục lặp lại hàng năm ở thì Hiện tại đơn, chủ ngữ số nhiều "Families" -> động từ nguyên thể "celebrate".',
+    },
+    {
+      id: 'se16_q33',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the word that best fits each numbered blank.',
+      passageTitle: 'Independence Day and Thanksgiving Day',
+      passageText: US_HOLIDAYS_CLOZE_PASSAGE,
+      questionText: 'Câu 33. It is a day (33) ____ people give thanks to the harvest.',
+      options: ['when', 'in which', 'where', 'what'],
+      correctAnswer: 'when',
+      explanation: 'Trạng từ quan hệ chỉ thời gian thay cho "a day" (on which) là "when".',
+    },
+    {
+      id: 'se16_q34',
+      unit: 5,
+      category: 'Đọc hiểu',
+      type: 'MCQ',
+      instruction: 'Read the following passage and mark the letter A, B, C, or D to indicate the word that best fits each numbered blank.',
+      passageTitle: 'Independence Day and Thanksgiving Day',
+      passageText: US_HOLIDAYS_CLOZE_PASSAGE,
+      questionText: 'Câu 34. Both Independence Day and Thanksgiving Day are (34) ___ holidays.',
+      options: ['nation', 'nationally', 'national', 'nationality'],
+      correctAnswer: 'national',
+      explanation: 'Trước danh từ "holidays" cần tính từ -> "national holidays" (các ngày lễ quốc gia).',
+    },
+
+    // =========================================================================
+    // PART IX. PRONUNCIATION (Q35–36)
+    // =========================================================================
+    {
+      id: 'se16_q35',
+      unit: 5,
+      category: 'Phát âm & Trọng âm',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word whose underlined part is pronounced differently.',
+      questionText: 'Câu 35. Chọn từ có phần gạch chân (-ed) phát âm khác với các từ còn lại:',
+      options: ['played', 'watched', 'looked', 'missed'],
+      correctAnswer: 'played',
+      explanation: '"played" (/pleɪd/) có đuôi -ed phát âm là /d/. Các từ "watched", "looked", "missed" phát âm đuôi -ed là /t/.',
+    },
+    {
+      id: 'se16_q36',
+      unit: 4,
+      category: 'Phát âm & Trọng âm',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word whose underlined part is pronounced differently.',
+      questionText: 'Câu 36. Chọn từ có phần gạch chân (a) phát âm khác với các từ còn lại:',
+      options: ['man', 'palm', 'pass', 'sharp'],
+      correctAnswer: 'man',
+      explanation: '"man" (/mæn/) có chữ "a" phát âm là /æ/, trong khi "palm" (/pɑːm/), "pass" (/pɑːs/), "sharp" (/ʃɑːp/) phát âm là /ɑː/.',
+    },
+
+    // =========================================================================
+    // PART X. OPPOSITE IN MEANING (Q37–38)
+    // =========================================================================
+    {
+      id: 'se16_q37',
+      unit: 6,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s).',
+      questionText: "Câu 37. I'm very much interested in learning more about ecotourism and its [benefits].",
+      options: ['disadvantages', 'problem', 'advantages', 'dangers'],
+      correctAnswer: 'disadvantages',
+      explanation: '"benefits" (lợi ích) trái nghĩa với "disadvantages" (bất lợi, nhược điểm).',
+    },
+    {
+      id: 'se16_q38',
+      unit: 4,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the word(s) OPPOSITE in meaning to the underlined word(s).',
+      questionText: 'Câu 38. Dan Tinh is a [traditional] musical instrument.',
+      options: ['old', 'ancient', 'modern', 'beautiful'],
+      correctAnswer: 'modern',
+      explanation: '"traditional" (truyền thống) trái nghĩa với "modern" (hiện đại).',
+    },
+
+    // =========================================================================
+    // PART XI. COMMUNICATION EXCHANGES (Q39–40)
+    // =========================================================================
+    {
+      id: 'se16_q39',
+      unit: 4,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the most suitable response to complete each exchange.',
+      questionText: 'Câu 39. "How much was your new shirt?" - _____',
+      options: ["It's very cheap.", 'I love it much', 'It was in a shop.', "It's a red shirt."],
+      correctAnswer: "It's very cheap.",
+      explanation: 'Câu hỏi "How much...?" hỏi về giá cả -> Đáp lại hợp lý nhất là "It\'s very cheap." (Nó rất rẻ).',
+    },
+    {
+      id: 'se16_q40',
+      unit: 1,
+      category: 'Từ vựng & Giao tiếp',
+      type: 'MCQ',
+      instruction: 'Mark the letter A, B, C, or D to indicate the most suitable response to complete each exchange.',
+      questionText: 'Câu 40. Tom: "Your new hat looks really nice." — Jerry: "____"',
+      options: ["No, you're right.", "Yes. I can't see it.", 'Thank you', 'Me, too'],
+      correctAnswer: 'Thank you',
+      explanation: 'Khi nhận lời khen về trang phục/đồ dùng mới, cách đáp lại lịch sự là cảm ơn: "Thank you".',
+    },
+  ],
+};
