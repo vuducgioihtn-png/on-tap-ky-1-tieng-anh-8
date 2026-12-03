@@ -11,6 +11,9 @@ import {
   RotateCcw,
   Play,
   Headphones,
+  BookOpenCheck,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { ExamAttempt, ExamPaper, SkillCategory } from '../types';
 import {
@@ -119,6 +122,12 @@ import {
   STANDALONE_EXAM_21_PDF_HREF,
   STANDALONE_EXAM_21_SECTIONS,
 } from '../data/standaloneExam21Data';
+import {
+  STANDALONE_EXAM_22,
+  STANDALONE_EXAM_22_SECTIONS,
+  STANDALONE_EXAM_22_TEACHER_GUIDE,
+  TeacherGuideData,
+} from '../data/standaloneExam22Data';
 import { checkQuestionAnswer } from '../utils/storage';
 import { stopSpeaking } from '../utils/speech';
 import { QuestionInteractiveCard } from './QuestionInteractiveCard';
@@ -144,22 +153,36 @@ export type StandaloneExamKey =
   | 'de_18'
   | 'de_19'
   | 'de_20'
-  | 'de_21';
+  | 'de_21'
+  | 'de_22';
 type StandaloneMode = 'practice' | 'timed';
 
 interface StandaloneExamBundle {
   key: StandaloneExamKey;
   tabLabel: string;
   storageKey: string;
-  pdfHref: string;
-  pdfPages: number;
+  pdfHref?: string;
+  pdfPages?: number;
   sectionsSummary: string;
   audioLabel?: string;
+  scoringNote?: string;
+  teacherGuide?: TeacherGuideData;
   exam: ExamPaper;
   sections: ExamSectionRange[];
 }
 
 const STANDALONE_BUNDLES: Record<StandaloneExamKey, StandaloneExamBundle> = {
+  de_22: {
+    key: 'de_22',
+    tabLabel: 'Luyện Ngữ pháp & Viết lại (30 câu)',
+    storageKey: 'eng8_standalone_exam_grammar_rewrite_30_v1',
+    sectionsSummary: '3 phần (Phần A: 0,25đ/câu · Phần B: 0,2đ/câu · Phần C: 0,5đ/câu)',
+    scoringNote:
+      'Thang điểm theo trọng số: Phần A (8 × 0,25đ = 2,0đ), Phần B (10 × 0,2đ = 2,0đ), Phần C viết lại câu (12 × 0,5đ = 6,0đ). Tổng = 10 điểm.',
+    teacherGuide: STANDALONE_EXAM_22_TEACHER_GUIDE,
+    exam: STANDALONE_EXAM_22,
+    sections: STANDALONE_EXAM_22_SECTIONS,
+  },
   de_1: {
     key: 'de_1',
     tabLabel: 'Đề thi số 1 (40 câu)',
@@ -446,6 +469,7 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
       de_19: loadSavedAttempts(STANDALONE_BUNDLES.de_19.storageKey),
       de_20: loadSavedAttempts(STANDALONE_BUNDLES.de_20.storageKey),
       de_21: loadSavedAttempts(STANDALONE_BUNDLES.de_21.storageKey),
+      de_22: loadSavedAttempts(STANDALONE_BUNDLES.de_22.storageKey),
     })
   );
 
@@ -458,12 +482,14 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
   const [secondsLeft, setSecondsLeft] = useState(exam.durationMinutes * 60);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'wrong'>('all');
+  const [showTeacherKey, setShowTeacherKey] = useState(false);
 
   useEffect(() => {
     stopSpeaking();
     setSelectedKey(initialExamKey);
     setIsActive(false);
     setIsSubmitted(false);
+    setShowTeacherKey(false);
   }, [initialExamKey]);
 
   const attempts = attemptsByExam[selectedKey];
@@ -478,6 +504,7 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
     setSelectedKey(key);
     setIsActive(false);
     setIsSubmitted(false);
+    setShowTeacherKey(false);
   };
 
   const startSession = (selectedMode: StandaloneMode, jumpIdx = 0) => {
@@ -514,7 +541,12 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
     const correctCount = exam.questions.filter((q) =>
       checkQuestionAnswer(q, answers[q.id] ?? '')
     ).length;
-    const scoreTen = Number(((correctCount / total) * 10).toFixed(2));
+    const totalMaxPoints = exam.questions.reduce((sum, q) => sum + (q.points ?? 1), 0);
+    const earnedPoints = exam.questions.reduce(
+      (sum, q) => sum + (checkQuestionAnswer(q, answers[q.id] ?? '') ? (q.points ?? 1) : 0),
+      0
+    );
+    const scoreTen = Number(((earnedPoints / totalMaxPoints) * 10).toFixed(2));
     const attempt: ExamAttempt = {
       examId: exam.id,
       scoreTen,
@@ -571,16 +603,38 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
               })}
             </div>
 
-            <a
-              href={pdfHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
-            >
-              <FileText className="h-4 w-4 text-blue-600" />
-              <span>Mở đề PDF gốc ({bundle.pdfPages} trang)</span>
-              <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
-            </a>
+            <div className="flex flex-wrap items-center gap-2.5">
+              {pdfHref && bundle.pdfPages && (
+                <a
+                  href={pdfHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                >
+                  <FileText className="h-4 w-4 text-blue-600" />
+                  <span>Mở đề PDF gốc ({bundle.pdfPages} trang)</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-slate-400" />
+                </a>
+              )}
+              {bundle.teacherGuide && (
+                <button
+                  type="button"
+                  onClick={() => setShowTeacherKey((prev) => !prev)}
+                  className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                >
+                  {showTeacherKey ? (
+                    <EyeOff className="h-4 w-4 text-blue-600" />
+                  ) : (
+                    <Eye className="h-4 w-4 text-blue-600" />
+                  )}
+                  <span>
+                    {showTeacherKey
+                      ? 'Ẩn đáp án giáo viên'
+                      : 'Đáp án giáo viên (tách riêng)'}
+                  </span>
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="space-y-1.5">
@@ -665,17 +719,23 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
               </div>
             ) : (
               <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-4 text-xs text-slate-500">
-                Bạn chưa nộp lượt thi nào cho đề này. Chọn chế độ Luyện tập hoặc Thi thử 45 phút để
-                bắt đầu.
+                Bạn chưa nộp lượt thi nào cho đề này. Chọn chế độ Luyện tập hoặc Thi thử{' '}
+                {exam.durationMinutes} phút để bắt đầu.
               </div>
             )}
 
-            <p className="text-xs text-slate-500">
-              Thang điểm chuẩn: mỗi câu đúng tính{' '}
-              <strong className="font-mono">
-                {Number((10 / exam.questions.length).toFixed(4))}
-              </strong>{' '}
-              điểm ({exam.questions.length} câu = 10 điểm).
+            <p className="text-xs leading-relaxed text-slate-500">
+              {bundle.scoringNote ? (
+                bundle.scoringNote
+              ) : (
+                <>
+                  Thang điểm chuẩn: mỗi câu đúng tính{' '}
+                  <strong className="font-mono">
+                    {Number((10 / exam.questions.length).toFixed(4))}
+                  </strong>{' '}
+                  điểm ({exam.questions.length} câu = 10 điểm).
+                </>
+              )}
             </p>
           </div>
         </section>
@@ -715,6 +775,113 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
             })}
           </div>
         </section>
+        {/* Teacher Answer Key Panel (Detachable at the end) */}
+        {bundle.teacherGuide && showTeacherKey && (
+          <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2 text-xs font-semibold text-blue-700">
+                  <BookOpenCheck className="h-4 w-4" />
+                  <span>Phần đáp án tách riêng · Dành cho giáo viên & tự kiểm tra</span>
+                </div>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Đáp án & Hướng dẫn chấm bài (30 câu)
+                </h2>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  {bundle.teacherGuide.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowTeacherKey(false)}
+                className="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 whitespace-nowrap shrink-0"
+              >
+                Thu gọn đáp án
+              </button>
+            </div>
+
+            {/* Phần A */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Phần A · Trắc nghiệm (8 câu × 0,25 điểm)
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
+                {bundle.teacherGuide.partA.map((item) => (
+                  <div
+                    key={item.num}
+                    className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-center"
+                  >
+                    <p className="font-mono text-xs text-slate-500 tabular-nums">
+                      Câu {item.num}
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-slate-900">{item.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Phần B */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Phần B · Chia động từ & Sửa lỗi (10 câu × 0,2 điểm)
+              </h3>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+                      <th className="px-4 py-2.5 font-semibold w-16">Câu</th>
+                      <th className="px-4 py-2.5 font-semibold">Đáp án chuẩn</th>
+                      <th className="px-4 py-2.5 font-semibold">Kiến thức cần nhớ</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100">
+                    {bundle.teacherGuide.partB.map((row) => (
+                      <tr key={row.num} className="bg-white">
+                        <td className="px-4 py-2.5 font-mono font-semibold text-slate-700 tabular-nums">
+                          {row.num}
+                        </td>
+                        <td className="px-4 py-2.5 font-semibold text-slate-900">
+                          {row.answer}
+                        </td>
+                        <td className="px-4 py-2.5 text-slate-600">{row.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            {/* Phần C */}
+            <div className="space-y-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Phần C · Viết lại câu nghĩa không đổi (12 câu × 0,5 điểm)
+              </h3>
+              <ol className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+                {bundle.teacherGuide.partC.map((item) => (
+                  <li
+                    key={item.num}
+                    className="rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-xs leading-relaxed text-slate-700"
+                  >
+                    <span className="mr-1.5 font-mono font-semibold text-blue-700 tabular-nums">
+                      {item.num}.
+                    </span>
+                    <span>{item.prefix}</span>
+                    <strong className="font-semibold text-slate-950">
+                      {item.boldAnswer}
+                    </strong>
+                    {item.suffix ?? ''}
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Lưu ý khi chữa Phần C */}
+            <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
+              <p className="font-bold">{bundle.teacherGuide.teachingNoteTitle}</p>
+              <p className="mt-1 text-amber-900">{bundle.teacherGuide.teachingNoteBody}</p>
+            </div>
+          </section>
+        )}
       </div>
     );
   }
@@ -727,7 +894,12 @@ export const StandaloneExam1View: React.FC<StandaloneExam1ViewProps> = ({
     const correctCount = exam.questions.filter((q) =>
       checkQuestionAnswer(q, answers[q.id] ?? '')
     ).length;
-    const scoreTen = ((correctCount / total) * 10).toFixed(2);
+    const totalMaxPoints = exam.questions.reduce((sum, q) => sum + (q.points ?? 1), 0);
+    const earnedPoints = exam.questions.reduce(
+      (sum, q) => sum + (checkQuestionAnswer(q, answers[q.id] ?? '') ? (q.points ?? 1) : 0),
+      0
+    );
+    const scoreTen = ((earnedPoints / totalMaxPoints) * 10).toFixed(2);
 
     const skillBreakdown = exam.questions.reduce<
       Record<string, { correct: number; total: number }>

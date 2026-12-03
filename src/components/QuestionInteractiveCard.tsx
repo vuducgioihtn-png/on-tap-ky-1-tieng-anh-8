@@ -138,6 +138,14 @@ export const QuestionInteractiveCard: React.FC<QuestionInteractiveCardProps> = (
           <span>Unit {question.unit}</span>
           <span aria-hidden="true">·</span>
           <span>{question.category}</span>
+          {typeof question.points === 'number' && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="font-mono font-semibold text-slate-700 tabular-nums">
+                {String(question.points).replace('.', ',')} điểm
+              </span>
+            </>
+          )}
         </div>
 
         {question.hint && !showFeedback && (

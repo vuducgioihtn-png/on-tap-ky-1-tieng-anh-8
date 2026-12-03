@@ -102,6 +102,7 @@ export interface Question {
   pairs?: MatchingPair[];
   correctAnswer: string;
   acceptableAnswers?: string[];
+  points?: number;
   hint?: string;
   explanation: string;
 }

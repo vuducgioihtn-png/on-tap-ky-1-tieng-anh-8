@@ -36,7 +36,7 @@ export default function App() {
   const [vocabInitialMode, setVocabInitialMode] = useState<VocabMode>('flashcard');
   const [grammarInitialUnit, setGrammarInitialUnit] = useState<UnitId | null>(null);
   const [examToLaunchId, setExamToLaunchId] = useState<string | null>(null);
-  const [standaloneExamKey, setStandaloneExamKey] = useState<StandaloneExamKey>('de_1');
+  const [standaloneExamKey, setStandaloneExamKey] = useState<StandaloneExamKey>('de_22');
   const [practiceSection, setPracticeSection] = useState<'drill' | 'mistakes'>('drill');
 
   const handleNavigate = (tab: AppTab) => {

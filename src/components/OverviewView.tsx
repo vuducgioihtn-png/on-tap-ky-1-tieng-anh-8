@@ -284,6 +284,36 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-col justify-between gap-5 rounded-2xl border border-blue-200 bg-white p-5">
+            <div className="space-y-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 text-white">
+                <ClipboardCheck className="h-4 w-4" />
+              </div>
+              <div className="space-y-1">
+                <p className="font-mono text-xs font-semibold text-blue-700">
+                  Đề luyện chuyên sâu · 35 phút
+                </p>
+                <h3 className="text-sm font-bold text-slate-900">
+                  Đề luyện Ngữ pháp & Viết lại câu (30 câu)
+                </h3>
+                <p className="text-xs leading-relaxed text-slate-600">
+                  Units 1–6: Trắc nghiệm (8 × 0,25đ), Chia động từ & Sửa lỗi (10 × 0,2đ), Viết lại
+                  câu nghĩa không đổi (12 × 0,5đ = 6/10 điểm) kèm đáp án giáo viên tách riêng.
+                </p>
+              </div>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => onOpenStandaloneExam('de_22')}
+                className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-blue-700 whitespace-nowrap shrink-0"
+              >
+                <span>Luyện 30 câu ngay</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+
           <div className="flex flex-col justify-between gap-5 rounded-2xl border border-slate-200 bg-white p-5">
             <div className="space-y-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
